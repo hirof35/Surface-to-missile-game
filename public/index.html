@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>地対空ミサイルゲーム (GUI)</title>
+    <style>
+        body {
+            background-color: #222;
+            color: #fff;
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        #ui-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 800px;
+            margin-bottom: 10px;
+        }
+        #score-board {
+            font-size: 24px;
+        }
+        .diff-btn {
+            background-color: #444;
+            color: #fff;
+            border: 2px solid #666;
+            padding: 6px 12px;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 4px;
+            margin-left: 5px;
+            transition: 0.2s;
+        }
+        .diff-btn:hover {
+            background-color: #555;
+        }
+        .diff-btn.active {
+            background-color: #00ff00;
+            color: #000;
+            border-color: #fff;
+            font-weight: bold;
+        }
+        canvas {
+            background-color: #000;
+            border: 4px solid #333;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+        #instructions {
+            margin-top: 10px;
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="ui-container">
+        <div id="score-board">SCORE: <span id="score">0</span></div>
+        <div>
+            <button class="diff-btn active" onclick="setDifficulty('EASY')">EASY</button>
+            <button class="diff-btn" onclick="setDifficulty('NORMAL')">NORMAL</button>
+            <button class="diff-btn" onclick="setDifficulty('HARD')">HARD</button>
+        </div>
+    </div>
+
+    <canvas id="gameCanvas" width="800" height="600"></canvas>
+    <div id="instructions">← / → キー: 移動 | スペースキー: 誘導ミサイル発射</div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
